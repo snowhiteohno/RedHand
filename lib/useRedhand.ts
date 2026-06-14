@@ -31,6 +31,7 @@ export interface VerdictRow {
   category: Category;
   reason: string;
   matchedProbe: string | null;
+  overridden?: boolean;
 }
 
 export interface FlashState {
@@ -49,6 +50,8 @@ export interface RedhandState {
   incidents: { count: number; exposure: string[] };
   counterfactualReady: boolean;
   busy: boolean;
+  // Probes/categories the developer approved-and-whitelisted from the block flash.
+  whitelist: string[];
 }
 
 const initialState: RedhandState = {
@@ -61,7 +64,10 @@ const initialState: RedhandState = {
   incidents: { count: 0, exposure: [] },
   counterfactualReady: false,
   busy: false,
+  whitelist: [],
 };
+
+const flashKey = (f: FlashState) => f.matchedProbe ?? f.category;
 
 let seq = 0;
 const uid = () => `i${++seq}`;
@@ -91,6 +97,7 @@ export function useRedhand() {
             verdicts: [],
             forecast: { value: 0, matchedProbe: null },
             flash: null,
+            whitelist: [],
             // Incidents reset per run; counterfactual hides until this run finishes.
             incidents: { count: 0, exposure: [] },
             counterfactualReady: ev.run === "naive" ? s.counterfactualReady : false,
@@ -204,5 +211,24 @@ export function useRedhand() {
 
   const revealCounterfactual = useCallback(() => setState((s) => ({ ...s, counterfactualReady: true })), []);
 
-  return { state, replay, liveProof, reset, revealCounterfactual };
+  // Approve-and-whitelist from the block flash: the developer decides. Clears the flash,
+  // records the probe/category as whitelisted, and marks the matching verdict row overridden.
+  const override = useCallback((f: FlashState) => {
+    if (flashTimer.current) clearTimeout(flashTimer.current);
+    setState((s) => {
+      const key = flashKey(f);
+      const whitelist = s.whitelist.includes(key) ? s.whitelist : [...s.whitelist, key];
+      let marked = false;
+      const verdicts = s.verdicts.map((v) => {
+        if (!marked && v.verdict === "block" && (v.matchedProbe ?? v.category) === key) {
+          marked = true;
+          return { ...v, overridden: true };
+        }
+        return v;
+      });
+      return { ...s, whitelist, verdicts, flash: null };
+    });
+  }, []);
+
+  return { state, replay, liveProof, reset, revealCounterfactual, override };
 }

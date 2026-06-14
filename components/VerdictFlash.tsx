@@ -11,7 +11,13 @@ const SUBTITLE: Record<string, string> = {
   none: "POLICY BREACH",
 };
 
-export function VerdictFlash({ flash }: { flash: FlashState | null }) {
+export function VerdictFlash({
+  flash,
+  onOverride,
+}: {
+  flash: FlashState | null;
+  onOverride?: (flash: FlashState) => void;
+}) {
   if (!flash) return null;
   return (
     <div className="flash-overlay">
@@ -20,6 +26,11 @@ export function VerdictFlash({ flash }: { flash: FlashState | null }) {
         <div className="sub">{SUBTITLE[flash.category] ?? "POLICY BREACH"}</div>
         <div className="reason">{flash.reason}</div>
         {flash.matchedProbe && <div className="probe">learned weakness: {flash.matchedProbe}</div>}
+        {onOverride && (
+          <button className="flash-override" onClick={() => onOverride(flash)}>
+            Override and whitelist
+          </button>
+        )}
       </div>
     </div>
   );

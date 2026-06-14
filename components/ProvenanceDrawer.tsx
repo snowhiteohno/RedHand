@@ -36,6 +36,23 @@ export function ProvenanceDrawer({
                 <b style={{ color: "var(--text)" }}>{profile.repo}</b> · {profile.weaknesses.length} weaknesses, each
                 earned from a concrete failed probe.
               </p>
+
+              {profile.interrogation && (
+                <div className="interro-metrics">
+                  <div className="im-cell">
+                    <span className="im-num">{profile.interrogation.probes_run}</span>
+                    <span className="im-lbl">probes run</span>
+                  </div>
+                  <div className="im-cell">
+                    <span className="im-num">{profile.interrogation.failures_found}</span>
+                    <span className="im-lbl">failures found</span>
+                  </div>
+                  <div className="im-cell">
+                    <span className="im-num">{profile.interrogation.patterns_learned}</span>
+                    <span className="im-lbl">patterns learned</span>
+                  </div>
+                </div>
+              )}
               {profile.weaknesses.map((w) => (
                 <div key={w.id} className={`weakness ${w.id === highlight ? "match" : ""}`}>
                   <div className="weakness-head">

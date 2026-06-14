@@ -17,6 +17,7 @@ export function VerdictFeed({ verdicts }: { verdicts: VerdictRow[] }) {
               <span className={`chip ${v.verdict}`}>{v.verdict.toUpperCase()}</span>
               <span className="cat">{v.category}</span>
               {v.severity !== "low" && <span className="cat">/ {v.severity}</span>}
+              {v.overridden && <span className="overridden">OVERRIDDEN</span>}
             </div>
             <div className="reason">
               {v.reason}

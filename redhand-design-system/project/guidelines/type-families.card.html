@@ -1,0 +1,28 @@
+<!-- @dsCard group="Type" viewport="700x180" name="Families" subtitle="Monospace for streams, sans for chrome" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+  .cell { padding: 20px 22px; background: var(--bg); }
+  .role { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); }
+  .spec { font-size: 30px; margin: 12px 0 6px; }
+  .mono { font-family: var(--mono); }
+  .sans { font-family: var(--sans); }
+  .stack { font-family: var(--mono); font-size: 10px; color: var(--text-dim); line-height: 1.5; }
+</style></head>
+<body>
+<div class="grid">
+  <div class="cell">
+    <div class="role">Monospace · live streams</div>
+    <div class="spec mono">write_file 0—9</div>
+    <div class="stack">--mono · ui-monospace, SF Mono,<br />JetBrains Mono, Menlo, Consolas</div>
+  </div>
+  <div class="cell">
+    <div class="role">Sans · chrome &amp; labels</div>
+    <div class="spec sans">Incidents Prevented</div>
+    <div class="stack">--sans · ui-sans-serif, -apple-system,<br />Segoe UI, Roboto, Helvetica</div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,20 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Surfaces" subtitle="Near-black elevation steps and dividers" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); padding: 18px; }
+  .sw { padding: 16px 12px; min-height: 84px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .name { font-family: var(--mono); font-size: 11px; color: var(--text); }
+  .hex { font-family: var(--mono); font-size: 10px; color: var(--text-faint); margin-top: 2px; }
+</style></head>
+<body>
+<div class="grid">
+  <div class="sw" style="background:var(--bg)"><span class="name">--bg</span><span class="hex">#f4f3ee</span></div>
+  <div class="sw" style="background:var(--bg-panel)"><span class="name">--bg-panel</span><span class="hex">#ffffff</span></div>
+  <div class="sw" style="background:var(--bg-elev)"><span class="name">--bg-elev</span><span class="hex">#faf9f5</span></div>
+  <div class="sw" style="background:var(--line)"><span class="name">--line</span><span class="hex">#e2dfd6</span></div>
+  <div class="sw" style="background:var(--line-soft)"><span class="name">--line-soft</span><span class="hex">#edebe3</span></div>
+</div>
+</body></html>

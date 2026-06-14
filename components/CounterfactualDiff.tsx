@@ -1,6 +1,7 @@
 "use client";
 
 import { PullRequest } from "@/lib/types";
+import { estimateTimeSaved } from "@/lib/incidents";
 
 function Diff({ diff }: { diff: string }) {
   return (
@@ -57,6 +58,7 @@ export function CounterfactualDiff({
   exposure: string[];
   onClose: () => void;
 }) {
+  const time = estimateTimeSaved(count);
   return (
     <div className="cf-backdrop">
       <div className="cf-head">
@@ -74,6 +76,13 @@ export function CounterfactualDiff({
       <div className="cf-grid">
         <Column pr={prWithout} variant="bad" />
         <Column pr={prWith} variant="good" />
+      </div>
+      <div className="cf-foot">
+        <span className="cf-time">
+          Estimated {time.label} of review and debugging removed from this one run, and it compounds across every agent
+          session.
+        </span>
+        <span className="cf-line">This is the developer effort agentic coding created, removed.</span>
       </div>
     </div>
   );

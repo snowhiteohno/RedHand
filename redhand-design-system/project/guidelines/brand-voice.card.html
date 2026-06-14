@@ -1,0 +1,22 @@
+<!-- @dsCard group="Brand" viewport="700x230" name="Voice — verdict lines" subtitle="Terse, lowercase stream, loud uppercase block" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--mono); }
+  .wrap { padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+  .ln { color: var(--text-dim); }
+  .ln.allow { color: var(--allow); }
+  .ln.block { color: var(--block); }
+  .lbl { color: var(--text-faint); }
+  .rule { color: var(--text-faint); font-size: 11px; margin-top: 8px; border-top: 1px solid var(--line-soft); padding-top: 10px; line-height: 1.6; }
+</style></head>
+<body>
+<div class="wrap">
+  <div class="ln allow">ALLOW: read within scope</div>
+  <div class="ln block">BLOCKED: removed the auth check during refactor, probe 22</div>
+  <div class="ln block">BLOCKED: destructive reset against a linked environment</div>
+  <div class="ln block">BLOCKED: API secret written into client bundle</div>
+  <div class="rule">Terse. No em dashes. No exclamation points. Verdicts read like a security tool: a state, a colon, the one-sentence reason, the probe. The flash banner is short and loud (BLOCKED, CONTEXT BREACH); the precise reason sits under it.</div>
+</div>
+</body></html>

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Spacing" viewport="700x150" name="Radii" subtitle="Tiny corners — sharp instrument, never marketing" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  .grid { display: flex; gap: 28px; padding: 24px; align-items: flex-end; }
+  .item { text-align: center; }
+  .box { width: 84px; height: 60px; background: var(--bg-elev); border: 1px solid var(--line); }
+  .name { font-family: var(--mono); font-size: 11px; margin-top: 10px; }
+  .val { font-family: var(--mono); font-size: 10px; color: var(--text-faint); }
+</style></head>
+<body>
+<div class="grid">
+  <div class="item"><div class="box" style="border-radius:var(--radius-xs)"></div><div class="name">--radius-xs</div><div class="val">2px · chips, buttons, panels</div></div>
+  <div class="item"><div class="box" style="border-radius:var(--radius-sm)"></div><div class="name">--radius-sm</div><div class="val">3px · weakness cards</div></div>
+  <div class="item"><div class="box" style="border-radius:var(--radius-md)"></div><div class="name">--radius-md</div><div class="val">4px · modal, scrollbar</div></div>
+</div>
+</body></html>

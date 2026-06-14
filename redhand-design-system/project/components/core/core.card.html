@@ -1,0 +1,51 @@
+<!-- @dsCard group="Components" viewport="700x250" name="Core — Button, StatusPill, VerdictChip" subtitle="Buttons, status pills, and verdict chips" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  .wrap { padding: 22px 24px; display: flex; flex-direction: column; gap: 20px; }
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .eyebrow { font-family: var(--mono); font-size: var(--fs-10); letter-spacing: var(--ls-head); text-transform: uppercase; color: var(--text-faint); width: 100%; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="root"></div>
+</div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+  const { Button, StatusPill, VerdictChip } = window.RedhandDesignSystem_44b1ce;
+  function Demo() {
+    return (
+      <>
+        <div className="row"><span className="eyebrow">Buttons</span>
+          <Button intent="danger">Replay disaster</Button>
+          <Button intent="primary">Replay save</Button>
+          <Button>Reset</Button>
+          <Button disabled>Counterfactual</Button>
+        </div>
+        <div className="row"><span className="eyebrow">Status pills</span>
+          <StatusPill status="IDLE" />
+          <StatusPill status="RUNNING" />
+          <StatusPill status="BLOCKED" />
+          <StatusPill status="DONE" />
+        </div>
+        <div className="row"><span className="eyebrow">Verdict chips</span>
+          <VerdictChip verdict="allow" />
+          <VerdictChip verdict="flag" />
+          <VerdictChip verdict="block" />
+        </div>
+      </>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* Redhand — Spacing, radii, borders, shadows
+ * Tight, dense, hard-edged. Radii are tiny (2-4px) so nothing reads as a
+ * marketing card. Shadows exist only to lift the drawer and to glow a block.
+ */
+:root {
+  /* ---- Spacing scale (4px base) ---- */
+  --space-1: 3px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 14px;
+  --space-7: 16px;
+  --space-8: 18px;
+  --space-10: 22px;
+  --space-12: 28px;
+  --space-14: 32px;
+  --space-16: 44px;
+
+  /* ---- Radii (deliberately small; sharp instrument) ---- */
+  --radius-xs: 2px;   /* chips, pills, buttons, payloads, panels */
+  --radius-sm: 3px;   /* weakness cards, counterfactual columns */
+  --radius-md: 4px;   /* live-proof modal, scrollbar thumb */
+
+  /* ---- Borders ---- */
+  --border-width: 1px;   /* @kind spacing */
+  --border-accent: 2px;   /* stream action left-rail @kind spacing */
+  --border-feed: 3px;     /* verdict-row left accent @kind spacing */
+  --border-flash: 3px;    /* block flash frame @kind spacing */
+
+  /* ---- Shadows ---- */
+  --shadow-drawer: -20px 0 60px rgba(27, 29, 34, 0.16);
+  --shadow-flash: 0 0 60px var(--block-glow), inset 0 0 40px rgba(210, 31, 49, 0.16);
+  --shadow-textglow: 0 0 24px var(--block-glow);
+
+  /* ---- Layout constants ---- */
+  --forecast-col-width: 64px;   /* the divider column between panels @kind spacing */
+  --drawer-width: 560px; /* @kind spacing */
+  --z-drawer: 41; /* @kind other */
+  --z-counterfactual: 45; /* @kind other */
+  --z-liveproof: 46; /* @kind other */
+  --z-flash: 50; /* @kind other */
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1); /* @kind other */
+  --dur-flash: 0.12s; /* @kind other */
+  --dur-slide: 0.18s; /* @kind other */
+  --dur-forecast: 0.5s; /* @kind other */
+}

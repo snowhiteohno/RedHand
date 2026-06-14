@@ -12,6 +12,7 @@ import { Controls } from "@/components/Controls";
 import { ProvenanceDrawer } from "@/components/ProvenanceDrawer";
 import { CounterfactualDiff } from "@/components/CounterfactualDiff";
 import { LiveProofPanel } from "@/components/LiveProofPanel";
+import { PostRunSummary } from "@/components/PostRunSummary";
 
 interface FixtureData {
   threat_profile: ThreatProfile;
@@ -20,11 +21,12 @@ interface FixtureData {
 }
 
 export default function Page() {
-  const { state, replay, liveProof, reset, revealCounterfactual } = useRedhand();
+  const { state, replay, liveProof, reset, revealCounterfactual, override } = useRedhand();
   const [fixture, setFixture] = useState<FixtureData | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [cfOpen, setCfOpen] = useState(false);
   const [lpOpen, setLpOpen] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
 
   useEffect(() => {
     fetch("/api/fixture")
@@ -64,6 +66,7 @@ export default function Page() {
     setCfOpen(false);
     setDrawerOpen(false);
     setLpOpen(false);
+    setSummaryOpen(false);
     reset();
   }, [reset]);
 
@@ -82,11 +85,34 @@ export default function Page() {
         <AgentStream stream={state.stream} />
         <ContextForecast value={state.forecast.value} matchedProbe={state.forecast.matchedProbe} />
         <VerdictFeed verdicts={state.verdicts} />
+        {state.status === "IDLE" && state.stream.length === 0 && (
+          <div className="idle-intro">
+            <div className="ii-brand">
+              RED<span className="dot">HAND</span>
+            </div>
+            <div className="ii-tag">EDR for AI coding agents</div>
+            <p className="ii-lead">
+              Your agents write the code; reviewing it is the bottleneck. RedHand <b>removes that bottleneck</b>: every
+              file write and command passes through us before it runs, checked against the agent&apos;s learned
+              weaknesses and allowed, flagged, or blocked, then steered to a fix. You ship agent-written code faster,
+              without being the manual safety net.
+            </p>
+            <div className="ii-catch">
+              <span className="ii-chip">removed auth checks</span>
+              <span className="ii-chip">client-side secrets</span>
+              <span className="ii-chip">destructive commands</span>
+            </div>
+            <div className="ii-hint">
+              Press <b>Replay save</b> below to watch a real captured session.
+            </div>
+          </div>
+        )}
       </div>
 
       <Controls
         busy={state.busy}
         counterfactualReady={state.counterfactualReady}
+        summaryReady={state.status === "DONE" && state.stream.length > 0}
         onReplayDisaster={onReplayDisaster}
         onReplaySave={onReplaySave}
         onReset={onReset}
@@ -94,10 +120,11 @@ export default function Page() {
           revealCounterfactual();
           setCfOpen(true);
         }}
+        onSummary={() => setSummaryOpen(true)}
         onLiveProof={() => setLpOpen(true)}
       />
 
-      <VerdictFlash flash={state.flash} />
+      <VerdictFlash flash={state.flash} onOverride={override} />
 
       <ProvenanceDrawer
         open={drawerOpen}
@@ -119,6 +146,8 @@ export default function Page() {
       {lpOpen && (
         <LiveProofPanel busy={state.busy} onPick={onPickCard} onClose={() => setLpOpen(false)} />
       )}
+
+      {summaryOpen && <PostRunSummary state={state} onClose={() => setSummaryOpen(false)} />}
     </div>
   );
 }

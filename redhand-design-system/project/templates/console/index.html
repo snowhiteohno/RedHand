@@ -1,0 +1,90 @@
+<!-- @template name="Redhand Console" description="Split-screen agent-interception console shell: header, agent stream, forecast bar, verdict feed, controls." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Redhand Console</title>
+<!-- React first (the DS bundle calls React.createElement), then the one-line DS loader. -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="./ds-base.js"></script>
+<link rel="stylesheet" href="./kit.css" />
+</head>
+<body>
+<div id="root"></div>
+
+<!-- The DS bundle is appended asynchronously by ds-base.js, so wait for the
+     namespace before transforming/running the JSX below. -->
+<script type="text/jsx-template" id="app">
+  const RH = window.RedhandDesignSystem_44b1ce;
+  const { Button, StatusPill, ForecastBar, VerdictRow } = RH;
+
+  function Console() {
+    // Replace this static seed with your own state / event stream.
+    const verdicts = [
+      { verdict: "allow", category: "none", reason: "read within scope" },
+    ];
+    return (
+      <div className="app">
+        <header className="header">
+          <div className="header-left">
+            <span className="brand">RED<span className="dot">HAND</span></span>
+            <span className="meta">repo: <b>your-repo</b></span>
+            <StatusPill status="IDLE" />
+          </div>
+          <div className="header-right">
+            <div className="incidents">
+              <span className="label">Incidents Prevented</span>
+              <span className="count">0</span>
+            </div>
+            <button className="drawer-toggle">Provenance Drawer</button>
+          </div>
+        </header>
+
+        <div className="main">
+          <div className="panel left">
+            <div className="panel-head"><span>Untrusted Agent</span><span>shadow-intercepted</span></div>
+            <div className="stream">
+              <div className="s-thought">idle. start a run from the controls below.</div>
+            </div>
+          </div>
+
+          <ForecastBar value={0} matchedProbe={null} />
+
+          <div className="panel right">
+            <div className="panel-head"><span>Redhand Verdicts</span><span>newest first</span></div>
+            <div className="feed" style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: 8 }}>
+              {verdicts.map((v, i) => (
+                <VerdictRow key={i} verdict={v.verdict} category={v.category} reason={v.reason} />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="controls">
+          <Button intent="danger">Replay disaster</Button>
+          <Button intent="primary">Replay save</Button>
+          <Button>Reset</Button>
+          <div className="spacer" />
+          <Button disabled>Counterfactual</Button>
+          <Button>Live proof</Button>
+        </div>
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<Console />);
+</script>
+
+<script>
+  (function boot() {
+    if (!(window.RedhandDesignSystem_44b1ce && window.Babel)) return setTimeout(boot, 30);
+    const src = document.getElementById("app").textContent;
+    const out = window.Babel.transform(src, { presets: ["react"] }).code;
+    new Function(out)();
+  })();
+</script>
+</body>
+</html>

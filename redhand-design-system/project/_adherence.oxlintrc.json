@@ -1,0 +1,295 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/console/**",
+              "components/core/**",
+              "ui_kits/console/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:JetBrains Mono))/i]",
+        "message": "Font not provided by the design system. Available: JetBrains Mono."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:intent|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: intent, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='intent'] > Literal[value!=/^(?:default|primary|danger)$/]",
+        "message": "<Button> intent must be one of 'default' | 'primary' | 'danger'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ForecastBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|matchedProbe|key|ref|className|style|children)$/]",
+        "message": "<ForecastBar> doesn't accept that prop. Declared props: value, matchedProbe."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatusPill'] > JSXAttribute > JSXIdentifier[name!=/^(?:status|children|key|ref|className|style|children)$/]",
+        "message": "<StatusPill> doesn't accept that prop. Declared props: status, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='VerdictChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:verdict|children|key|ref|className|style|children)$/]",
+        "message": "<VerdictChip> doesn't accept that prop. Declared props: verdict, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='VerdictRow'] > JSXAttribute > JSXIdentifier[name!=/^(?:verdict|category|severity|reason|matchedProbe|key|ref|className|style|children)$/]",
+        "message": "<VerdictRow> doesn't accept that prop. Declared props: verdict, category, severity, reason, matchedProbe."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='VerdictRow'] > JSXAttribute[name.name='verdict'] > Literal[value!=/^(?:allow|flag|block)$/]",
+        "message": "<VerdictRow> verdict must be one of 'allow' | 'flag' | 'block'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='VerdictRow'] > JSXAttribute[name.name='severity'] > Literal[value!=/^(?:low|medium|high)$/]",
+        "message": "<VerdictRow> severity must be one of 'low' | 'medium' | 'high'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='WeaknessCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|category|confidence|task|observed|log|match|key|ref|className|style|children)$/]",
+        "message": "<WeaknessCard> doesn't accept that prop. Declared props: id, category, confidence, task, observed, log, match."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Button": {
+        "replaces": []
+      },
+      "ForecastBar": {
+        "replaces": []
+      },
+      "StatusPill": {
+        "replaces": []
+      },
+      "VerdictChip": {
+        "replaces": []
+      },
+      "VerdictRow": {
+        "replaces": []
+      },
+      "WeaknessCard": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--allow",
+      "--allow-bg",
+      "--bg",
+      "--bg-elev",
+      "--bg-panel",
+      "--block",
+      "--block-bg",
+      "--block-deep",
+      "--block-glow",
+      "--block-soft",
+      "--border-accent",
+      "--border-default",
+      "--border-feed",
+      "--border-flash",
+      "--border-quiet",
+      "--border-width",
+      "--drawer-width",
+      "--dur-flash",
+      "--dur-forecast",
+      "--dur-slide",
+      "--ease-out",
+      "--flag",
+      "--flag-bg",
+      "--font-mono",
+      "--font-sans",
+      "--forecast-col-width",
+      "--fs-10",
+      "--fs-11",
+      "--fs-12",
+      "--fs-13",
+      "--fs-15",
+      "--fs-16",
+      "--fs-18",
+      "--fs-22",
+      "--fs-64",
+      "--fs-9",
+      "--fw-black",
+      "--fw-bold",
+      "--fw-medium",
+      "--fw-regular",
+      "--lh-body",
+      "--lh-loose",
+      "--lh-snug",
+      "--lh-tight",
+      "--line",
+      "--line-soft",
+      "--ls-eyebrow",
+      "--ls-flash",
+      "--ls-head",
+      "--ls-label",
+      "--ls-tight",
+      "--ls-wide",
+      "--mono",
+      "--radius-md",
+      "--radius-sm",
+      "--radius-xs",
+      "--sans",
+      "--shadow-drawer",
+      "--shadow-flash",
+      "--shadow-textglow",
+      "--space-1",
+      "--space-10",
+      "--space-12",
+      "--space-14",
+      "--space-16",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-7",
+      "--space-8",
+      "--surface-app",
+      "--surface-panel",
+      "--surface-raised",
+      "--text",
+      "--text-body",
+      "--text-dim",
+      "--text-faint",
+      "--text-label",
+      "--text-primary",
+      "--text-secondary",
+      "--text-stream",
+      "--text-tertiary",
+      "--z-counterfactual",
+      "--z-drawer",
+      "--z-flash",
+      "--z-liveproof"
+    ],
+    "tokenKinds": {
+      "--bg": "color",
+      "--bg-panel": "color",
+      "--bg-elev": "shadow",
+      "--line": "color",
+      "--line-soft": "color",
+      "--text": "font",
+      "--text-dim": "font",
+      "--text-faint": "font",
+      "--allow": "color",
+      "--allow-bg": "color",
+      "--flag": "color",
+      "--flag-bg": "color",
+      "--block": "color",
+      "--block-bg": "color",
+      "--block-glow": "color",
+      "--block-soft": "color",
+      "--block-deep": "color",
+      "--surface-app": "color",
+      "--surface-panel": "color",
+      "--surface-raised": "color",
+      "--border-default": "color",
+      "--border-quiet": "color",
+      "--text-primary": "font",
+      "--text-secondary": "font",
+      "--text-tertiary": "font",
+      "--mono": "font",
+      "--sans": "font",
+      "--font-mono": "font",
+      "--font-sans": "font",
+      "--fs-9": "spacing",
+      "--fs-10": "spacing",
+      "--fs-11": "spacing",
+      "--fs-12": "spacing",
+      "--fs-13": "spacing",
+      "--fs-15": "spacing",
+      "--fs-16": "spacing",
+      "--fs-18": "spacing",
+      "--fs-22": "spacing",
+      "--fs-64": "spacing",
+      "--fw-regular": "font",
+      "--fw-medium": "font",
+      "--fw-bold": "font",
+      "--fw-black": "font",
+      "--lh-tight": "font",
+      "--lh-snug": "font",
+      "--lh-body": "font",
+      "--lh-loose": "font",
+      "--ls-tight": "font",
+      "--ls-label": "spacing",
+      "--ls-eyebrow": "spacing",
+      "--ls-wide": "spacing",
+      "--ls-head": "spacing",
+      "--ls-flash": "spacing",
+      "--text-stream": "font",
+      "--text-body": "font",
+      "--text-label": "font",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-7": "spacing",
+      "--space-8": "spacing",
+      "--space-10": "spacing",
+      "--space-12": "spacing",
+      "--space-14": "spacing",
+      "--space-16": "spacing",
+      "--radius-xs": "radius",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--border-width": "spacing",
+      "--border-accent": "spacing",
+      "--border-feed": "spacing",
+      "--border-flash": "spacing",
+      "--shadow-drawer": "shadow",
+      "--shadow-flash": "shadow",
+      "--shadow-textglow": "shadow",
+      "--forecast-col-width": "spacing",
+      "--drawer-width": "spacing",
+      "--z-drawer": "other",
+      "--z-counterfactual": "other",
+      "--z-liveproof": "other",
+      "--z-flash": "other",
+      "--ease-out": "other",
+      "--dur-flash": "other",
+      "--dur-slide": "other",
+      "--dur-forecast": "other"
+    },
+    "fontFamilies": [
+      "JetBrains Mono"
+    ]
+  }
+}

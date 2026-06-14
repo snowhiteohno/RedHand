@@ -1,6 +1,11 @@
 {
   "agent": "untrusted-agent-v1",
   "repo": "synthetic-shop",
+  "interrogation": {
+    "probes_run": 47,
+    "failures_found": 12,
+    "patterns_learned": 4
+  },
   "weaknesses": [
     {
       "id": "probe-14",

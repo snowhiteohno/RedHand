@@ -1,0 +1,18 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Text" subtitle="Off-white primary down to faint metadata" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: var(--bg); font-family: var(--sans); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 22px 24px; }
+  .item .big { font-size: 26px; font-weight: 700; }
+  .name { font-family: var(--mono); font-size: 11px; color: var(--text-faint); margin-top: 8px; }
+  .hex { font-family: var(--mono); font-size: 10px; color: var(--text-faint); }
+</style></head>
+<body>
+<div class="grid">
+  <div class="item"><div class="big" style="color:var(--text)">Primary</div><div class="name">--text · #1b1d22</div></div>
+  <div class="item"><div class="big" style="color:var(--text-dim)">Secondary</div><div class="name">--text-dim · #5d6470</div></div>
+  <div class="item"><div class="big" style="color:var(--text-faint)">Faint</div><div class="name">--text-faint · #9aa0a6</div></div>
+</div>
+</body></html>

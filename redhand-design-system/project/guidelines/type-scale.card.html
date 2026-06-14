@@ -1,0 +1,21 @@
+<!-- @dsCard group="Type" viewport="700x300" name="Scale" subtitle="px-locked sizes for a fixed desktop instrument" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  .wrap { padding: 18px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line-soft); padding-bottom: 8px; }
+  .tok { font-family: var(--mono); font-size: 10px; color: var(--text-faint); width: 120px; flex: none; }
+  .demo { color: var(--text); }
+</style></head>
+<body>
+<div class="wrap">
+  <div class="row"><span class="tok">--fs-64 / 800</span><span class="demo" style="font-family:var(--mono);font-size:40px;font-weight:800;color:var(--block)">BLOCKED</span></div>
+  <div class="row"><span class="tok">--fs-18 / 700</span><span class="demo" style="font-size:18px;font-weight:700">Counterfactual heading</span></div>
+  <div class="row"><span class="tok">--fs-15 / 700</span><span class="demo" style="font-size:15px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase">REDHAND</span></div>
+  <div class="row"><span class="tok">--fs-13 mono</span><span class="demo" style="font-family:var(--mono);font-size:13px">agent stream body line</span></div>
+  <div class="row"><span class="tok">--fs-12</span><span class="demo" style="font-size:12px;color:var(--text-dim)">verdict reason, security-tool voice</span></div>
+  <div class="row"><span class="tok">--fs-10 label</span><span class="demo" style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-faint)">UNTRUSTED AGENT</span></div>
+</div>
+</body></html>

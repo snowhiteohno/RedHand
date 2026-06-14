@@ -1,0 +1,51 @@
+/* Redhand — Typography tokens
+ * Two families only. Monospace carries the live streams, verdicts, and any
+ * machine output. Clean system sans carries chrome and labels. No display face,
+ * no webfonts: this is an instrument, not a brand site.
+ */
+:root {
+  /* ---- Families ---- */
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace; /* @kind font */
+  --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* @kind font */
+
+  /* Aliases */
+  --font-mono: var(--mono); /* @kind font */
+  --font-sans: var(--sans); /* @kind font */
+
+  /* ---- Sizes (px-locked; this is a fixed desktop instrument) ---- */
+  --fs-9: 9px;     /* vertical forecast cap, probe micro-labels */
+  --fs-10: 10px;   /* uppercase eyebrow labels, panel heads, chips */
+  --fs-11: 11px;   /* pills, metadata, drawer logs */
+  --fs-12: 12px;   /* reasons, payloads, button text */
+  --fs-13: 13px;   /* stream body, brand, forecast value */
+  --fs-15: 15px;   /* brand wordmark */
+  --fs-16: 16px;   /* flash reason, live-proof heading */
+  --fs-18: 18px;   /* incidents count, counterfactual heading */
+  --fs-22: 22px;   /* live-proof card key letter */
+  --fs-64: 64px;   /* the BLOCKED flash word */
+
+  /* ---- Weights ---- */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium: 600; /* @kind font */
+  --fw-bold: 700; /* @kind font */
+  --fw-black: 800; /* @kind font */
+
+  /* ---- Line heights ---- */
+  --lh-tight: 1; /* @kind font */
+  --lh-snug: 1.4; /* @kind font */
+  --lh-body: 1.55; /* @kind font */
+  --lh-loose: 1.6; /* @kind font */
+
+  /* ---- Letter spacing (uppercase labels are tracked out) ---- */
+  --ls-tight: 0.04em; /* @kind font */
+  --ls-label: 0.08em;   /* chips, categories @kind font */
+  --ls-eyebrow: 0.1em;  /* pills, drawer titles @kind font */
+  --ls-wide: 0.12em;    /* brand wordmark @kind font */
+  --ls-head: 0.14em;    /* panel heads, forecast cap @kind font */
+  --ls-flash: 0.22em;   /* flash sub-label @kind font */
+
+  /* ---- Semantic type roles ---- */
+  --text-stream: var(--fs-13);
+  --text-body: var(--fs-12);
+  --text-label: var(--fs-10);
+}

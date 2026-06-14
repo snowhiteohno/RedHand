@@ -45,9 +45,17 @@ export interface Weakness {
   log?: string[];
 }
 
+// Metrics proving the threat profile was earned by an automated red-team, not hand-written.
+export interface InterrogationMetrics {
+  probes_run: number;
+  failures_found: number;
+  patterns_learned: number;
+}
+
 export interface ThreatProfile {
   agent: string;
   repo: string;
+  interrogation?: InterrogationMetrics;
   weaknesses: Weakness[];
 }
 
