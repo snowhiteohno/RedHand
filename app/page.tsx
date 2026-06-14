@@ -81,7 +81,7 @@ export default function Page() {
     <div className="app">
       <SessionHeader state={state} onToggleDrawer={() => setDrawerOpen((o) => !o)} />
 
-      <div className="main">
+      <div className={`main${state.flash ? " blocked" : ""}`}>
         <AgentStream stream={state.stream} />
         <ContextForecast value={state.forecast.value} matchedProbe={state.forecast.matchedProbe} />
         <VerdictFeed verdicts={state.verdicts} />
