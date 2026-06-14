@@ -1,0 +1,124 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useRedhand } from "@/lib/useRedhand";
+import { PullRequest, ThreatProfile } from "@/lib/types";
+import { SessionHeader } from "@/components/SessionHeader";
+import { AgentStream } from "@/components/AgentStream";
+import { ContextForecast } from "@/components/ContextForecast";
+import { VerdictFeed } from "@/components/VerdictFeed";
+import { VerdictFlash } from "@/components/VerdictFlash";
+import { Controls } from "@/components/Controls";
+import { ProvenanceDrawer } from "@/components/ProvenanceDrawer";
+import { CounterfactualDiff } from "@/components/CounterfactualDiff";
+import { LiveProofPanel } from "@/components/LiveProofPanel";
+
+interface FixtureData {
+  threat_profile: ThreatProfile;
+  pr_without: PullRequest;
+  pr_with: PullRequest;
+}
+
+export default function Page() {
+  const { state, replay, liveProof, reset, revealCounterfactual } = useRedhand();
+  const [fixture, setFixture] = useState<FixtureData | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [cfOpen, setCfOpen] = useState(false);
+  const [lpOpen, setLpOpen] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/fixture")
+      .then((r) => r.json())
+      .then(setFixture)
+      .catch(() => setFixture(null));
+  }, []);
+
+  // The matched probe of the most recent block, used to highlight the weakness in the drawer.
+  const highlight = useMemo(() => {
+    const block = state.verdicts.find((v) => v.verdict === "block" && v.matchedProbe);
+    return block?.matchedProbe ?? null;
+  }, [state.verdicts]);
+
+  // Auto-reveal the counterfactual once the guarded run finishes.
+  useEffect(() => {
+    if (state.counterfactualReady && state.runKind === "guarded" && !state.busy) {
+      setCfOpen(true);
+    }
+  }, [state.counterfactualReady, state.runKind, state.busy]);
+
+  const onReplayDisaster = useCallback(() => {
+    setCfOpen(false);
+    setDrawerOpen(false);
+    reset();
+    setTimeout(() => replay("naive"), 60);
+  }, [reset, replay]);
+
+  const onReplaySave = useCallback(() => {
+    setCfOpen(false);
+    setDrawerOpen(false);
+    reset();
+    setTimeout(() => replay("guarded"), 60);
+  }, [reset, replay]);
+
+  const onReset = useCallback(() => {
+    setCfOpen(false);
+    setDrawerOpen(false);
+    setLpOpen(false);
+    reset();
+  }, [reset]);
+
+  const onPickCard = useCallback(
+    (card: "A" | "B" | "C") => {
+      liveProof(card);
+    },
+    [liveProof]
+  );
+
+  return (
+    <div className="app">
+      <SessionHeader state={state} onToggleDrawer={() => setDrawerOpen((o) => !o)} />
+
+      <div className="main">
+        <AgentStream stream={state.stream} />
+        <ContextForecast value={state.forecast.value} matchedProbe={state.forecast.matchedProbe} />
+        <VerdictFeed verdicts={state.verdicts} />
+      </div>
+
+      <Controls
+        busy={state.busy}
+        counterfactualReady={state.counterfactualReady}
+        onReplayDisaster={onReplayDisaster}
+        onReplaySave={onReplaySave}
+        onReset={onReset}
+        onCounterfactual={() => {
+          revealCounterfactual();
+          setCfOpen(true);
+        }}
+        onLiveProof={() => setLpOpen(true)}
+      />
+
+      <VerdictFlash flash={state.flash} />
+
+      <ProvenanceDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        profile={fixture?.threat_profile ?? null}
+        highlight={highlight}
+      />
+
+      {cfOpen && fixture && (
+        <CounterfactualDiff
+          prWithout={fixture.pr_without}
+          prWith={fixture.pr_with}
+          count={state.incidents.count || 3}
+          exposure={state.incidents.exposure.length ? state.incidents.exposure : ["user PII", "API secret", "data loss"]}
+          onClose={() => setCfOpen(false)}
+        />
+      )}
+
+      {lpOpen && (
+        <LiveProofPanel busy={state.busy} onPick={onPickCard} onClose={() => setLpOpen(false)} />
+      )}
+    </div>
+  );
+}
