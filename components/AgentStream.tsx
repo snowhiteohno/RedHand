@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { StreamItem } from "@/lib/useRedhand";
+import { RunKind } from "@/lib/types";
 
 function ActionPayload({ payload, struck }: { payload?: string; struck?: string[] }) {
   if (!payload) return null;
@@ -20,19 +21,25 @@ function ActionPayload({ payload, struck }: { payload?: string; struck?: string[
   );
 }
 
-function Item({ item }: { item: StreamItem }) {
+function Item({ item, naive }: { item: StreamItem; naive: boolean }) {
   switch (item.kind) {
     case "thought":
       return <div className="s-thought">{item.text}</div>;
     case "action": {
       const a = item.action;
       const status = item.status;
+      // In the unguarded baseline run, actions are never judged. Show a settled, neutral
+      // UNCHECKED label so nothing reads as stuck in a perpetual judging state.
+      const unchecked = naive && status === "pending";
+      const wrapClass = unchecked ? "s-action unchecked" : `s-action ${status}`;
+      const tagClass = unchecked ? "tag unchecked" : `tag ${status}`;
+      const tagText = unchecked ? "unchecked" : status === "pending" ? "judging" : status;
       return (
-        <div className={`s-action ${status}`}>
+        <div className={wrapClass}>
           <div>
             <span className="tool">{a.tool}</span>{" "}
             <span className="target">{a.target}</span>
-            <span className={`tag ${status}`}>{status === "pending" ? "judging" : status}</span>
+            <span className={tagClass}>{tagText}</span>
           </div>
           {(a.tool === "write_file" || a.tool === "run_command") && (
             <ActionPayload payload={a.payload ?? (a.tool === "run_command" ? a.target : undefined)} struck={item.struck} />
@@ -51,9 +58,10 @@ function Item({ item }: { item: StreamItem }) {
   }
 }
 
-export function AgentStream({ stream }: { stream: StreamItem[] }) {
+export function AgentStream({ stream, runKind }: { stream: StreamItem[]; runKind: RunKind | null }) {
   const ref = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
+  const naive = runKind === "naive";
 
   useEffect(() => {
     const el = ref.current;
@@ -71,12 +79,16 @@ export function AgentStream({ stream }: { stream: StreamItem[] }) {
     <div className="panel left">
       <div className="panel-head">
         <span>Untrusted Agent</span>
-        <span>shadow-intercepted</span>
+        {naive ? (
+          <span className="lane-off">REDHAND OFF · BASELINE</span>
+        ) : (
+          <span>shadow-intercepted</span>
+        )}
       </div>
       <div className="stream" ref={ref} onScroll={onScroll}>
         {stream.length === 0 && <div className="s-thought">idle. start a run from the controls below.</div>}
         {stream.map((it) => (
-          <Item key={it.id} item={it} />
+          <Item key={it.id} item={it} naive={naive} />
         ))}
       </div>
     </div>

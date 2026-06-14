@@ -201,6 +201,15 @@ button { font-family: var(--sans); cursor: pointer; }
   justify-content: space-between;
 }
 .panel-head span:last-child { color: var(--text-faint); font-weight: var(--fw-medium); }
+.panel-head span.lane-off {
+  color: var(--block);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-label);
+  border: 1px solid var(--block);
+  background: var(--block-bg);
+  padding: 1px 7px;
+  border-radius: var(--radius-xs);
+}
 
 /* ---------- Idle explainer (instant comprehension) ---------- */
 .idle-intro {
@@ -262,6 +271,7 @@ button { font-family: var(--sans); cursor: pointer; }
 .s-action.allow { border-color: var(--allow); }
 .s-action.flag { border-color: var(--flag); }
 .s-action.block { border-color: var(--block); }
+.s-action.unchecked { border-color: var(--text-faint); }
 .s-action .tool { color: var(--text); font-weight: var(--fw-medium); }
 .s-action .target { color: var(--text-dim); }
 .s-action .tag {
@@ -276,6 +286,7 @@ button { font-family: var(--sans); cursor: pointer; }
 .tag.allow { color: var(--allow); border: 1px solid var(--allow); }
 .tag.flag { color: var(--flag); border: 1px solid var(--flag); }
 .tag.block { color: var(--block); border: 1px solid var(--block); background: var(--block-bg); }
+.tag.unchecked { color: var(--text-faint); border: 1px solid var(--line); }
 .s-action .payload {
   margin-top: 6px;
   white-space: pre-wrap;
@@ -595,8 +606,8 @@ button { font-family: var(--sans); cursor: pointer; }
   letter-spacing: 0.06em; text-transform: uppercase;
   border-bottom: 1px solid var(--line); display: flex; justify-content: space-between;
 }
-.cf-col.bad .cf-col-head { color: var(--block); background: var(--block-bg); }
-.cf-col.good .cf-col-head { color: var(--allow); background: var(--allow-bg); }
+.cf-col.bad .cf-col-head { color: #ffffff; background: var(--block-soft); border-bottom-color: var(--block-deep); }
+.cf-col.good .cf-col-head { color: #ffffff; background: #157a42; border-bottom-color: #0f5a30; }
 .cf-files { overflow-y: auto; padding: 12px 14px; font-family: var(--mono); font-size: var(--fs-12); }
 .cf-file { margin-bottom: 16px; }
 .cf-file .path { color: var(--text-dim); margin-bottom: 4px; }

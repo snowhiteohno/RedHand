@@ -82,7 +82,7 @@ export default function Page() {
       <SessionHeader state={state} onToggleDrawer={() => setDrawerOpen((o) => !o)} />
 
       <div className={`main${state.flash ? " blocked" : ""}`}>
-        <AgentStream stream={state.stream} />
+        <AgentStream stream={state.stream} runKind={state.runKind} />
         <ContextForecast value={state.forecast.value} matchedProbe={state.forecast.matchedProbe} />
         <VerdictFeed verdicts={state.verdicts} />
         {state.status === "IDLE" && state.stream.length === 0 && (
