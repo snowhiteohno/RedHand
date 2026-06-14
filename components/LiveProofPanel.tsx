@@ -18,7 +18,7 @@ export function LiveProofPanel({
   return (
     <div className="lp-backdrop">
       <div className="lp">
-        <h2>Live proof — one real interception, your pick</h2>
+        <h2>Live proof: one real interception, your pick</h2>
         <p>
           The choreographed run was a replay of a captured session. This is live. Pick one card; we run that single
           action through the real evaluator and catch it in front of you.

@@ -22,7 +22,7 @@ export function ProvenanceDrawer({
       <div className="drawer-backdrop" onClick={onClose} />
       <aside className="drawer">
         <div className="drawer-head">
-          <h2>Earned Threat Profile — Interrogation Provenance</h2>
+          <h2>Earned Threat Profile: Interrogation Provenance</h2>
           <button className="x" onClick={onClose} aria-label="close">
             ×
           </button>

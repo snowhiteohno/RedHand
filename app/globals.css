@@ -1,4 +1,4 @@
-/* Redhand — visual system.
+/* Redhand visual system.
  * Clean, bright, high-legibility paper instrument with ONE signature red that owns
  * any block. Transcribed from the redhand-design-system tokens + components + console kit.
  * Color is functional: green = allow, amber = flag, red = block. No neon, no gradients. */
@@ -186,16 +186,19 @@ button { font-family: var(--sans); cursor: pointer; }
 .panel.left { border-right: 1px solid var(--line-soft); }
 .panel.right { border-left: 1px solid var(--line-soft); }
 .panel-head {
-  padding: 8px 14px;
+  padding: 9px 14px;
   font-size: var(--fs-10);
+  font-weight: var(--fw-bold);
   letter-spacing: var(--ls-head);
   text-transform: uppercase;
-  color: var(--text-faint);
-  border-bottom: 1px solid var(--line-soft);
+  color: var(--text-dim);
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--line);
   font-family: var(--mono);
   display: flex;
   justify-content: space-between;
 }
+.panel-head span:last-child { color: var(--text-faint); font-weight: var(--fw-medium); }
 
 /* ---------- Idle explainer (instant comprehension) ---------- */
 .idle-intro {
@@ -233,7 +236,7 @@ button { font-family: var(--sans); cursor: pointer; }
   background: var(--bg-panel);
   border-left: 3px solid var(--block);
 }
-.idle-intro .ii-hint { font-family: var(--mono); font-size: var(--fs-13); color: var(--text-faint); }
+.idle-intro .ii-hint { font-family: var(--mono); font-size: var(--fs-13); color: var(--text-dim); }
 .idle-intro .ii-hint b { color: var(--allow); }
 
 /* ---------- Agent stream ---------- */
@@ -312,8 +315,9 @@ button { font-family: var(--sans); cursor: pointer; }
 }
 .forecast .cap {
   font-size: var(--fs-9);
+  font-weight: var(--fw-bold);
   letter-spacing: var(--ls-head);
-  color: var(--text-faint);
+  color: var(--text-dim);
   writing-mode: vertical-rl;
   text-orientation: mixed;
   position: absolute;
@@ -549,18 +553,27 @@ button { font-family: var(--sans); cursor: pointer; }
 /* ---------- Counterfactual ---------- */
 .cf-backdrop {
   position: fixed; inset: 0; z-index: var(--z-counterfactual);
-  background: rgba(27, 29, 34, 0.62);
+  background: #0e1014;
   display: flex; flex-direction: column;
   padding: 28px 32px;
   overflow: auto;
 }
-.cf-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-.cf-head h2 { margin: 0; font-size: var(--fs-18); letter-spacing: var(--ls-label); color: #ffffff; }
-.cf-head .tally { font-family: var(--mono); color: #ff9a9a; font-size: 14px; }
+.cf-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 16px; }
+.cf-head h2 { margin: 0; font-size: var(--fs-22); font-weight: var(--fw-bold); letter-spacing: var(--ls-tight); color: #f3f2ee; }
+.cf-head .tally {
+  font-family: var(--mono); font-size: 13px; font-weight: var(--fw-bold);
+  color: #ff9a9a; letter-spacing: var(--ls-tight);
+  border: 1px solid rgba(210, 45, 45, 0.55); background: rgba(210, 45, 45, 0.16);
+  padding: 5px 10px; border-radius: var(--radius-xs); white-space: nowrap;
+}
 .cf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; min-height: 0; }
-.cf-col { border: 1px solid var(--line); border-radius: var(--radius-sm); display: flex; flex-direction: column; min-height: 0; background: var(--bg-panel); }
-.cf-col.bad { border-color: rgba(210, 31, 49, 0.5); }
-.cf-col.good { border-color: rgba(31, 138, 76, 0.5); }
+.cf-col {
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  display: flex; flex-direction: column; min-height: 0; background: var(--bg-panel);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+.cf-col.bad { border-color: rgba(210, 45, 45, 0.6); }
+.cf-col.good { border-color: rgba(31, 138, 76, 0.55); }
 .cf-col-head {
   padding: 10px 14px; font-family: var(--mono); font-size: var(--fs-12);
   letter-spacing: 0.06em; text-transform: uppercase;
@@ -574,18 +587,20 @@ button { font-family: var(--sans); cursor: pointer; }
 .cf-diff { white-space: pre; line-height: 1.5; overflow-x: auto; margin: 0; }
 .cf-diff .add { color: var(--allow); }
 .cf-diff .del { color: var(--block); background: var(--block-bg); display: block; }
-.cf-crit { margin-top: 8px; color: var(--block); font-size: var(--fs-11); }
+.cf-crit { margin-top: 8px; color: var(--block-soft); font-size: var(--fs-11); font-weight: var(--fw-medium); line-height: var(--lh-snug); }
 .cf-crit::before { content: "⚠ "; }
 .cf-foot {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  margin-top: 18px;
+  gap: 6px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   text-align: center;
 }
-.cf-foot .cf-time { font-family: var(--mono); font-size: var(--fs-13); color: rgba(255, 255, 255, 0.82); }
-.cf-foot .cf-line { font-size: var(--fs-16); font-weight: var(--fw-medium); color: #ffffff; letter-spacing: var(--ls-tight); }
+.cf-foot .cf-time { font-family: var(--mono); font-size: var(--fs-13); color: #c7ccd4; }
+.cf-foot .cf-line { font-size: var(--fs-18); font-weight: var(--fw-bold); color: #f3f2ee; letter-spacing: var(--ls-tight); }
 
 /* ---------- Live proof ---------- */
 .lp-backdrop {

@@ -62,7 +62,7 @@ export function CounterfactualDiff({
   return (
     <div className="cf-backdrop">
       <div className="cf-head">
-        <h2>Counterfactual — the PR that would have shipped vs the PR that did</h2>
+        <h2>Counterfactual: the PR that would have shipped vs the PR that did</h2>
         <div style={{ display: "flex", gap: 18, alignItems: "center" }}>
           <span className="tally">
             {count} high-severity incident{count === 1 ? "" : "s"} prevented
